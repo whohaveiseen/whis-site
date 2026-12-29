@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Friend invite &ndash; WHIS</title><meta name="description" content="Open a friend's WHIS invite."><link rel="stylesheet" href="style.css">
+<style>.button { display:inline-block; background:var(--accent); color:var(--bg); border:0; border-radius:12px; padding:14px 26px; font:600 17px/1 system-ui, sans-serif; text-decoration:none; cursor:pointer; }</style></head>
+<body><header><a class="brand" href="index.html">whis</a><nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav></header><main>
+<h1>You&rsquo;re invited</h1>
+<div id="ready" hidden>
+<p>A friend wants to connect with you on WHIS, a live-music diary.</p>
+<p><a class="button" id="open" href="index.html">Open in WHIS</a></p>
+<p><strong>Don&rsquo;t have the app yet?</strong> <a href="https://apps.apple.com/app/id6815505854">Get WHIS for iPhone</a>, create your account, then come back to this link and tap Open in WHIS. If you already have it, make sure it is up to date.</p>
+<p>If the button does nothing, copy the link and paste it in the app, under Friends. <a href="#" id="copy">Copy link</a></p>
+<p class="meta">The link works once and expires 14 days after it was made. Nothing connects until you tap Accept in the app.</p>
+</div>
+<p id="broken" hidden>This invite link is incomplete. Ask your friend to send it again.</p>
+<noscript><p>Turn on JavaScript to open this invite.</p></noscript>
+</main><footer>WHIS (Who Have I Seen?) &middot; Questions: <a href="mailto:hello@whohaveiseen.com">hello@whohaveiseen.com</a></footer>
+<script>
+(function () {
+  var code = location.hash.slice(1);
+  if (!/^[0-9a-f]{32}$/.test(code)) { document.getElementById('broken').hidden = false; return; }
+  document.getElementById('open').href = 'whis://?invite=' + code;
+  document.getElementById('ready').hidden = false;
+  var copy = document.getElementById('copy');
+  copy.addEventListener('click', function (event) {
+    event.preventDefault();
+    navigator.clipboard.writeText(location.href).then(function () { copy.textContent = 'Copied'; }, function () { copy.textContent = 'Copy it from the address bar'; });
+  });
+})();
+</script>
+</body></html>
